@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anjay Sasikumar | Logistics & Warehouse Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f4f0;
+    --gray-100: #e8e6e0;
+    --gray-200: #c8c6c0;
+    --gray-400: #888680;
+    --gray-600: #444240;
+    --accent: #1a3a2a;
+    --accent-light: #2d5a40;
+    --gold: #b8960c;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --font-sans: 'IBM Plex Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--white);
+    color: var(--black);
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ───────────────────────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.1rem 3rem;
+    background: var(--black);
+    border-bottom: 1px solid var(--gray-600);
+  }
+
+  nav .logo {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  nav .logo span { color: var(--gold); }
+
+  nav ul {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+
+  nav ul a {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gray-200);
+    text-decoration: none;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  nav ul a:hover { color: var(--gold); }
+
+  /* ── HERO ──────────────────────────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    background: var(--black);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 60px,
+        rgba(255,255,255,0.02) 60px,
+        rgba(255,255,255,0.02) 61px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 60px,
+        rgba(255,255,255,0.02) 60px,
+        rgba(255,255,255,0.02) 61px
+      );
+  }
+
+  .hero-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-family: var(--font-sans);
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.2rem;
+    position: relative;
+  }
+
+  .hero h1 strong {
+    font-weight: 600;
+    display: block;
+  }
+
+  .hero-sub {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--gray-400);
+    letter-spacing: 0.12em;
+    margin-top: 2rem;
+    position: relative;
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-sub span::before {
+    content: '// ';
+    color: var(--gold);
+  }
+
+  .hero-cta {
+    margin-top: 3rem;
+    display: flex;
+    gap: 1rem;
+    position: relative;
+  }
+
+  .btn {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: .8rem 2rem;
+    border: 1px solid;
+    transition: all .2s;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--white);
+    color: var(--black);
+    border-color: var(--white);
+  }
+  .btn-primary:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--black);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border-color: var(--gray-600);
+  }
+  .btn-outline:hover {
+    border-color: var(--white);
+  }
+
+  /* ── SECTIONS ──────────────────────────────────────────────────────────── */
+  section {
+    padding: 6rem 3rem;
+  }
+
+  section:nth-child(even) {
+    background: var(--gray-100);
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gray-200);
+    max-width: 80px;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--black);
+    margin-bottom: 3rem;
+    line-height: 1.15;
+  }
+
+  /* ── STATS BAR ─────────────────────────────────────────────────────────── */
+  .stats-bar {
+    background: var(--accent);
+    padding: 2.5rem 3rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: var(--font-mono);
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* ── SKILLS ────────────────────────────────────────────────────────────── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--gray-200);
+    border: 1px solid var(--gray-200);
+    margin-bottom: 3rem;
+  }
+
+  .skill-cell {
+    background: var(--white);
+    padding: 1.5rem;
+  }
+
+  .skill-cell h4 {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .skill-cell ul {
+    list-style: none;
+  }
+
+  .skill-cell li {
+    font-size: 13px;
+    color: var(--gray-600);
+    padding: 0.25rem 0;
+    border-bottom: 1px solid var(--gray-100);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .skill-cell li::before {
+    content: '→';
+    color: var(--accent-light);
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+
+  /* ── PROJECTS ──────────────────────────────────────────────────────────── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1px;
+    background: var(--black);
+    border: 1px solid var(--black);
+  }
+
+  .project-card {
+    background: var(--white);
+    padding: 2.5rem;
+    transition: background .2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform .3s;
+  }
+
+  .project-card:hover::before { transform: scaleY(1); }
+  .project-card:hover { background: var(--gray-100); }
+
+  .project-num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gray-400);
+    letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+  }
+
+  .project-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+
+  .project-org {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .project-desc {
+    font-size: 13.5px;
+    color: var(--gray-600);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    background: var(--gray-100);
+    color: var(--gray-600);
+    border: 1px solid var(--gray-200);
+  }
+
+  .project-result {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent-light);
+    font-weight: 600;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--gray-200);
+  }
+
+  /* ── EXPERIENCE ────────────────────────────────────────────────────────── */
+  .exp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--gray-200);
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 0;
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .exp-item:last-child { border-bottom: none; }
+
+  .exp-left {
+    padding: 2rem;
+    background: var(--gray-100);
+    border-right: 1px solid var(--gray-200);
+  }
+
+  .exp-role {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--black);
+    margin-bottom: 0.25rem;
+  }
+
+  .exp-co {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+  }
+
+  .exp-date {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gray-400);
+    letter-spacing: 0.1em;
+  }
+
+  .exp-right {
+    padding: 2rem;
+    background: var(--white);
+  }
+
+  .exp-right ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .exp-right li {
+    font-size: 13px;
+    color: var(--gray-600);
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .exp-right li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent-light);
+    font-weight: 600;
+  }
+
+  /* ── CERTIFICATIONS ────────────────────────────────────────────────────── */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .cert-card {
+    border: 1px solid var(--gray-200);
+    padding: 1.5rem;
+    background: var(--white);
+    position: relative;
+  }
+
+  .cert-card::after {
+    content: '✓';
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 22px;
+    height: 22px;
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .cert-name {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--black);
+    margin-bottom: 0.25rem;
+  }
+
+  .cert-org {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gray-400);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── CONTACT ───────────────────────────────────────────────────────────── */
+  #contact {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  #contact .section-label { color: var(--gold); }
+  #contact .section-title { color: var(--white); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .contact-line {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .contact-line .label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gray-400);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .contact-line .value {
+    font-size: 15px;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .contact-line .value:hover { color: var(--gold); }
+
+  .contact-note {
+    font-size: 13px;
+    color: var(--gray-400);
+    line-height: 1.7;
+    max-width: 380px;
+  }
+
+  /* ── FOOTER ────────────────────────────────────────────────────────────── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid var(--gray-600);
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gray-400);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── RESPONSIVE ────────────────────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { gap: 1.5rem; }
+    .hero { padding: 0 1.5rem 4rem; }
+    section { padding: 4rem 1.5rem; }
+    .stats-bar { grid-template-columns: repeat(2,1fr); }
+    .exp-item { grid-template-columns: 1fr; }
+    .exp-left { border-right: none; border-bottom: 1px solid var(--gray-200); }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Anjay <span>Sasikumar</span></div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Logistics &amp; Warehouse Professional · Scarborough, ON</div>
+  <h1>Anjay<br><strong>Sasikumar</strong></h1>
+  <div class="hero-sub">
+    <span>Logistics Coordinator</span>
+    <span>Shipping &amp; Receiving</span>
+    <span>EV Parts &amp; Warehouse Ops</span>
+    <span>Forklift Certified</span>
+  </div>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">View Projects</a>
+    <a href="#contact" class="btn btn-outline">Get in Touch</a>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">4+</div>
+    <div class="stat-label">Years Experience</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">98%</div>
+    <div class="stat-label">Inventory Accuracy</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">22%</div>
+    <div class="stat-label">Shortage Reduction</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">1,500+</div>
+    <div class="stat-label">Active SKUs Managed</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About</div>
+  <h2 class="section-title">Logistics professional<br>built on operational precision</h2>
+  <p style="max-width:680px; font-size:15px; color:#444240; line-height:1.8; margin-bottom:1.5rem;">
+    I am a Logistics Coordinator and Shipper/Receiver with 4+ years of experience across EV manufacturing, 
+    high-volume distribution, and fulfillment operations. I have coordinated inbound and outbound shipments 
+    for 1,500+ active parts at Daymak Inc., managed 10,000+ unit inventory at H&amp;M Distribution Centre, 
+    and operated in one of the world's largest fulfillment networks at Amazon.
+  </p>
+  <p style="max-width:680px; font-size:15px; color:#444240; line-height:1.8;">
+    My background also includes hands-on exposure to electromechanical and EV components, giving me 
+    technical grounding that complements my logistics expertise. I hold certifications in Forklift 
+    Operation, WHMIS, Workplace Health &amp; Safety, and Dangerous Goods Handling.
+  </p>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Projects &amp; Initiatives</div>
+  <h2 class="section-title">Real results from<br>operational work</h2>
+
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-num">01 / Daymak Inc., Toronto, ON · 2024–Present</div>
+      <div class="project-title">EV Parts Inventory Optimization Initiative</div>
+      <div class="project-org">Daymak Inc. · Logistics Coordination</div>
+      <p class="project-desc">
+        Redesigned inbound parts tracking and receiving workflow for 1,500+ active SKUs used in 
+        electric vehicle production and repair operations. Introduced consistent double-checking 
+        and verification procedures at every stage of the shipping and receiving process, 
+        resulting in measurable reductions in shortages and documentation errors.
+      </p>
+      <div class="project-tags">
+        <span class="tag">ERP / SAP</span>
+        <span class="tag">WMS</span>
+        <span class="tag">Inventory Control</span>
+        <span class="tag">Process Improvement</span>
+        <span class="tag">EV Parts</span>
+      </div>
+      <div class="project-result">→ 22% reduction in inbound shortages &nbsp;|&nbsp; 98%+ inventory accuracy maintained</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">02 / H&amp;M Distribution Centre, Ajax, ON · 2023</div>
+      <div class="project-title">Warehouse Receiving Process &amp; Staff Training Program</div>
+      <div class="project-org">H&amp;M Distribution Centre · Operations</div>
+      <p class="project-desc">
+        Developed and delivered a structured receiving workflow training program for incoming 
+        warehouse staff at a high-volume distribution centre managing 10,000+ active units. 
+        Standardized picking, tagging, and verification procedures and trained team members on 
+        WMS system usage and health and safety requirements.
+      </p>
+      <div class="project-tags">
+        <span class="tag">Training &amp; Development</span>
+        <span class="tag">WMS</span>
+        <span class="tag">Standard Operating Procedures</span>
+        <span class="tag">H&amp;S Compliance</span>
+      </div>
+      <div class="project-result">→ 15% reduction in new hire onboarding errors</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">03 / Georgian College, Ontario · 2022–2023</div>
+      <div class="project-title">Supply Chain Management Capstone Project</div>
+      <div class="project-org">Georgian College · Global Business Management</div>
+      <p class="project-desc">
+        Completed a capstone analysis of a simulated distribution network as part of the 
+        Global Business Management program, with coursework in Supply Chain Management, 
+        Global Logistics, and Operations Management. Proposed inventory reorder point strategies 
+        and carrier coordination improvements to reduce lead times and operational costs.
+      </p>
+      <div class="project-tags">
+        <span class="tag">Supply Chain</span>
+        <span class="tag">Global Logistics</span>
+        <span class="tag">Operations Management</span>
+        <span class="tag">Academic</span>
+      </div>
+      <div class="project-result">→ Postgraduate Certificate, Global Business Management</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">04 / Amazon Fulfillment Centre, Ajax, ON · 2022–2023</div>
+      <div class="project-title">High-Volume Fulfillment Operations</div>
+      <div class="project-org">Amazon Fulfillment Centre · Warehouse &amp; Logistics</div>
+      <p class="project-desc">
+        Operated within one of the world's largest fulfillment networks, loading and unloading 
+        20+ trailers per week while maintaining 99% shipping and receiving accuracy. Executed 
+        order picking, packing, sorting, tagging, and double-checking for thousands of daily units 
+        across day, evening, and weekend shifts in a physically demanding environment.
+      </p>
+      <div class="project-tags">
+        <span class="tag">Forklift Operation</span>
+        <span class="tag">High-Volume S&amp;R</span>
+        <span class="tag">Order Accuracy</span>
+        <span class="tag">Shift Flexibility</span>
+      </div>
+      <div class="project-result">→ 99% shipping and receiving accuracy · 20+ trailers per week</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <h2 class="section-title">Professional history</h2>
+
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-role">Shipping &amp; Receiving Coordinator</div>
+        <div class="exp-co">Daymak Inc.</div>
+        <div class="exp-date">Toronto, ON · March 2024 – Present</div>
+      </div>
+      <div class="exp-right">
+        <ul>
+          <li>Coordinate inbound and outbound shipments for 1,500+ active EV parts daily</li>
+          <li>Maintain 98%+ inventory accuracy with zero line-stoppages over 12+ months</li>
+          <li>Process 60–75 purchase orders weekly in SAP ERP and WMS systems</li>
+          <li>Reduced inbound shortages by 22% through workflow improvements</li>
+          <li>Full compliance with WHMIS, Dangerous Goods, and H&amp;S standards</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-role">Distribution Centre Operations Specialist</div>
+        <div class="exp-co">H&amp;M Distribution Centre</div>
+        <div class="exp-date">Ajax, ON · January 2023 – March 2024</div>
+      </div>
+      <div class="exp-right">
+        <ul>
+          <li>120+ inventory transactions per shift across 10,000+ unit environment</li>
+          <li>Zero mispick errors sustained across full tenure</li>
+          <li>Trained incoming staff, contributing to 15% onboarding error reduction</li>
+          <li>Supported full inbound and outbound S&amp;R operations</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-role">Warehouse Associate &amp; Forklift Operator</div>
+        <div class="exp-co">Amazon Fulfillment Centre</div>
+        <div class="exp-date">Ajax, ON · July 2022 – April 2023</div>
+      </div>
+      <div class="exp-right">
+        <ul>
+          <li>99% S&amp;R accuracy across 20+ trailer loads per week</li>
+          <li>Certified forklift operation in high-volume fulfillment environment</li>
+          <li>Zero physical incident reports across full tenure</li>
+          <li>Days, evenings, and weekends flexibility</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-role">Logistics &amp; Equipment Support</div>
+        <div class="exp-co">Regional Institute of Aviation</div>
+        <div class="exp-date">India · June 2020 – June 2022</div>
+      </div>
+      <div class="exp-right">
+        <ul>
+          <li>100% receiving accuracy for aviation-grade components</li>
+          <li>Maintained inventory logs and traceability documentation</li>
+          <li>Coordinated safe storage and movement of technical equipment</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Skills &amp; Tools</div>
+  <h2 class="section-title">Capabilities</h2>
+
+  <div class="skills-grid">
+    <div class="skill-cell">
+      <h4>Logistics Operations</h4>
+      <ul>
+        <li>Shipping &amp; Receiving</li>
+        <li>Inbound / Outbound Coordination</li>
+        <li>Carrier &amp; Vendor Management</li>
+        <li>Bills of Lading &amp; Packing Slips</li>
+        <li>Cross-border Documentation</li>
+      </ul>
+    </div>
+    <div class="skill-cell">
+      <h4>Inventory Management</h4>
+      <ul>
+        <li>Cycle Counts &amp; Reconciliation</li>
+        <li>ERP Data Entry (SAP)</li>
+        <li>WMS Operations</li>
+        <li>Order Picking &amp; Verification</li>
+        <li>VMI Programs</li>
+      </ul>
+    </div>
+    <div class="skill-cell">
+      <h4>Warehouse Operations</h4>
+      <ul>
+        <li>Forklift: Counterbalance Propane</li>
+        <li>Loading &amp; Unloading Trailers</li>
+        <li>5S Workplace Organization</li>
+        <li>Heavy Lifting: 80–100 lbs</li>
+        <li>IATF / ISO Compliance</li>
+      </ul>
+    </div>
+    <div class="skill-cell">
+      <h4>Software &amp; Tools</h4>
+      <ul>
+        <li>SAP ERP</li>
+        <li>Warehouse Management Systems</li>
+        <li>Microsoft Excel (Advanced)</li>
+        <li>Microsoft Office Suite</li>
+        <li>Basic Dimensional Inspection</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-name">Forklift Certification</div>
+      <div class="cert-org">Counterbalance Propane · Valid</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-name">WHMIS</div>
+      <div class="cert-org">Workplace Hazardous Materials · Valid</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-name">Workplace Health &amp; Safety</div>
+      <div class="cert-org">Ontario Standards · Valid</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-name">Dangerous Goods Handling</div>
+      <div class="cert-org">Transport Canada Standards · Valid</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <h2 class="section-title">Open to new roles<br>and opportunities</h2>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-line">
+        <span class="label">Phone</span>
+        <a class="value" href="tel:+16475351766">+1 (647) 535-1766</a>
+      </div>
+      <div class="contact-line">
+        <span class="label">Email</span>
+        <a class="value" href="mailto:anjaysasikumar10@gmail.com">anjaysasikumar10@gmail.com</a>
+      </div>
+      <div class="contact-line">
+        <span class="label">Location</span>
+        <span class="value">Scarborough, ON · Greater Toronto Area</span>
+      </div>
+      <div class="contact-line">
+        <span class="label">Availability</span>
+        <span class="value">Days, Evenings, Weekends · Open to on-site, hybrid</span>
+      </div>
+    </div>
+    <div>
+      <p class="contact-note">
+        I am actively seeking roles in logistics coordination, shipping and receiving, and 
+        warehouse operations across Toronto, North Bay, and Timmins. Authorized to work in 
+        Canada. Open to both large and small companies.
+      </p>
+      <div style="margin-top:2rem;">
+        <a href="mailto:anjaysasikumar10@gmail.com" class="btn btn-primary">Send an Email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Anjay Sasikumar · Logistics &amp; Warehouse Professional · Scarborough, ON</p>
+  <p>anjaysasikumar10@gmail.com</p>
+</footer>
+
+</body>
+</html>
